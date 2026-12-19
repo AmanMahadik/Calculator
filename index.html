@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java Calculator Web UI</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #1e293b;
+      padding: 2rem;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+    h2 { margin-top: 0; text-align: center; }
+    input, select, button {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    button {
+      background: #3b82f6;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    button:hover { background: #2563eb; }
+    .result {
+      margin-top: 1.25rem;
+      padding: 0.75rem;
+      background: #0f172a;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 1.1rem;
+      min-height: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Calculator</h2>
+    <input type="number" id="num1" placeholder="First number" step="any" />
+    <select id="operator">
+      <option value="+">+ (Add)</option>
+      <option value="-">- (Subtract)</option>
+      <option value="*">* (Multiply)</option>
+      <option value="/">/ (Divide)</option>
+      <option value="%">% (Modulus)</option>
+      <option value="^">^ (Power)</option>
+    </select>
+    <input type="number" id="num2" placeholder="Second number" step="any" />
+    <button onclick="calculate()">Calculate</button>
+    <div class="result" id="output">Result will appear here</div>
+  </div>
+
+  <script>
+    function calculate() {
+      const a = parseFloat(document.getElementById("num1").value);
+      const b = parseFloat(document.getElementById("num2").value);
+      const op = document.getElementById("operator").value;
+      const out = document.getElementById("output");
+
+      if (isNaN(a) || isNaN(b)) {
+        out.textContent = "Error: Enter valid numbers.";
+        return;
+      }
+
+      let res;
+      switch (op) {
+        case "+": res = a + b; break;
+        case "-": res = a - b; break;
+        case "*": res = a * b; break;
+        case "/":
+          if (b === 0) {
+            out.textContent = "Error: Cannot divide by zero.";
+            return;
+          }
+          res = a / b;
+          break;
+        case "%": res = a % b; break;
+        case "^": res = Math.pow(a, b); break;
+      }
+      out.textContent = `${a} ${op} ${b} = ${Number(res.toFixed(4))}`;
+    }
+  </script>
+</body>
+</html>

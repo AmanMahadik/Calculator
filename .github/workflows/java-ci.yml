@@ -1,14 +1,25 @@
-name: Java Calculator CI
+name: Java CI & GitHub Pages Deploy
 
 on:
   push:
     branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
-  build-and-test:
+  build-test-deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout repository
@@ -20,7 +31,7 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Compile all Java files
+      - name: Compile Java files
         run: javac Calculator.java CalculatorTest.java Main.java
 
       - name: Run Test Cases
@@ -29,3 +40,20 @@ jobs:
       - name: Emit GitHub Annotation Warning
         run: |
           echo "::warning file=Main.java,line=5::Scanner relies on interactive console input and is skipped during automated CI runs."
+
+      - name: Prepare Pages Artifact
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
