@@ -1,0 +1,28 @@
+name: Java Calculator CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-warn:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Compile Java file
+        run: javac Calculator.java
+
+      - name: Emit GitHub Annotation Warning
+        run: |
+          echo "::warning file=Calculator.java,line=8::Console input (Scanner) requires interactive stdin and cannot be tested directly without mocking."
