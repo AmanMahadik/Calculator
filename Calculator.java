@@ -1,69 +1,29 @@
-import java.util.Scanner;
-
 public class Calculator {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        boolean keepRunning = true;
 
-        System.out.println("=== Java Console Calculator ===");
+    public double add(double a, double b) {
+        return a + b;
+    }
 
-        while (keepRunning) {
-            System.out.print("\nEnter first number: ");
-            double num1 = scanner.nextDouble();
+    public double subtract(double a, double b) {
+        return a - b;
+    }
 
-            System.out.print("Enter an operator (+, -, *, /, %, ^): ");
-            char operator = scanner.next().charAt(0);
+    public double multiply(double a, double b) {
+        return a * b;
+    }
 
-            System.out.print("Enter second number: ");
-            double num2 = scanner.nextDouble();
-
-            double result;
-            boolean validOperation = true;
-
-            switch (operator) {
-                case '+':
-                    result = num1 + num2;
-                    break;
-                case '-':
-                    result = num1 - num2;
-                    break;
-                case '*':
-                    result = num1 * num2;
-                    break;
-                case '/':
-                    if (num2 == 0) {
-                        System.out.println("Error: Cannot divide by zero.");
-                        validOperation = false;
-                        result = 0;
-                    } else {
-                        result = num1 / num2;
-                    }
-                    break;
-                case '%':
-                    result = num1 % num2;
-                    break;
-                case '^':
-                    result = Math.pow(num1, num2);
-                    break;
-                default:
-                    System.out.println("Error: Invalid operator.");
-                    validOperation = false;
-                    result = 0;
-                    break;
-            }
-
-            if (validOperation) {
-                System.out.printf("Result: %.2f %c %.2f = %.2f%n", num1, operator, num2, result);
-            }
-
-            System.out.print("\nDo you want to perform another calculation? (y/n): ");
-            char choice = scanner.next().charAt(0);
-            if (choice == 'n' || choice == 'N') {
-                keepRunning = false;
-                System.out.println("Calculator closed.");
-            }
+    public double divide(double a, double b) {
+        if (b == 0) {
+            throw new IllegalArgumentException("Cannot divide by zero.");
         }
+        return a / b;
+    }
 
-        scanner.close();
+    public double modulus(double a, double b) {
+        return a % b;
+    }
+
+    public double power(double a, double b) {
+        return Math.pow(a, b);
     }
 }

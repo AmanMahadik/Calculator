@@ -7,7 +7,7 @@ on:
     branches: [ main, master ]
 
 jobs:
-  build-and-warn:
+  build-and-test:
     runs-on: ubuntu-latest
 
     steps:
@@ -20,9 +20,12 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Compile Java file
-        run: javac Calculator.java
+      - name: Compile all Java files
+        run: javac Calculator.java CalculatorTest.java Main.java
+
+      - name: Run Test Cases
+        run: java -ea CalculatorTest
 
       - name: Emit GitHub Annotation Warning
         run: |
-          echo "::warning file=Calculator.java,line=8::Console input (Scanner) requires interactive stdin and cannot be tested directly without mocking."
+          echo "::warning file=Main.java,line=5::Scanner relies on interactive console input and is skipped during automated CI runs."
